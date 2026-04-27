@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cadastro</title>
+
+<!-- reCAPTCHA -->
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+<style>
+body {
+  background: #0f172a;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+/* Retângulo */
+.container {
+  margin-top: 40px;
+  background: #1e293b;
+  padding: 20px;
+  width: 300px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* Título */
+h2 {
+  color: white;
+  text-align: center;
+}
+
+/* Inputs */
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+}
+
+/* Botão */
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #3b82f6;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2563eb;
+}
+
+.msg {
+  color: red;
+  font-size: 12px;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Cadastrar</h2>
+
+  <form id="form">
+    <input 
+      type="text" 
+      id="nome" 
+      placeholder="Nome" 
+      maxlength="15" 
+      required
+    >
+
+    <input 
+      type="password" 
+      id="senha" 
+      placeholder="Senha" 
+      maxlength="30" 
+      required
+    >
+
+    <div class="g-recaptcha" data-sitekey="SUA_SITE_KEY"></div>
+
+    <button type="submit">Criar conta</button>
+
+    <div class="msg" id="msg"></div>
+  </form>
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const nome = document.getElementById("nome").value;
+  const senha = document.getElementById("senha").value;
+  const token = grecaptcha.getResponse();
+  const msg = document.getElementById("msg");
+
+  if (!token) {
+    msg.innerText = "Confirme o reCAPTCHA!";
+    return;
+  }
+
+  msg.style.color = "lime";
+  msg.innerText = "Cadastro válido (falta backend)";
+});
+</script>
+
+</body>
+</html>
